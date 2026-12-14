@@ -294,6 +294,8 @@ a.cc:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(5,41,70,.12)}
   .hero{height:max(720px,100svh);max-height:880px;background-position:62% bottom}
   .intro{top:clamp(168px,calc(19svh + 48px),238px)}
   .hi{margin-left:-24px}
+  .name{font-size:40px}
+  .role{font-size:16px}
   .bubble{left:16px;right:auto;bottom:118px;width:min(300px,calc(100% - 150px));padding:12px}
   .bubble p{font-size:14.5px}
   .bubble .open{font-size:13.5px;gap:8px}
@@ -769,10 +771,18 @@ html.cs-open,html.cs-open body{overflow:hidden}
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   var i=0,n=data.length,hover=false,vis=true,view=t.parentNode,mob=matchMedia("(max-width:760px)");
   function go(){
-    if(hover||!vis||document.hidden||mob.matches)return;
+    if(hover||!vis||document.hidden)return;
+    if(mob.matches){
+      if(Date.now()-touched<5000)return;
+      var cs=[].slice.call(t.children,0,n),cur=0,best=1e9;
+      cs.forEach(function(c,k){var d=Math.abs(c.offsetLeft-14-view.scrollLeft);if(d<best){best=d;cur=k}});
+      var nx=cs[(cur+1)%n];try{view.scrollTo({left:nx.offsetLeft-14,behavior:"smooth"})}catch(x){view.scrollLeft=nx.offsetLeft-14}
+      return}
     i++;t.classList.add("anim");t.style.transform="translateY("+(-t.children[i].offsetTop+t.children[0].offsetTop)+"px)";
     if(i===n){setTimeout(function(){t.classList.remove("anim");i=0;t.style.transform="translateY(0)"},950)}
   }
+  var touched=0;function hold(){touched=Date.now()}
+  view.addEventListener("touchstart",hold,{passive:true});view.addEventListener("pointerdown",hold);view.addEventListener("wheel",hold,{passive:true});
   setInterval(go,3800);
   view.addEventListener("mouseenter",function(){hover=true});view.addEventListener("mouseleave",function(){hover=false});
   if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(view);
