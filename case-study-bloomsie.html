@@ -83,7 +83,7 @@ p{margin:0}
 .bd p + p.gap{margin-top:8px}
 .bd em{font-style:italic}
 .bd strong{font-weight:600;color:#203f5a}
-.bd .lead{font:500 18px/1.4 var(--text);letter-spacing:-.02em;color:#203f5a}
+.bd .lead{margin:0;font:500 18px/1.4 var(--text);letter-spacing:-.02em;color:#203f5a}
 .bd ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .bd ul.dots li{position:relative;padding-left:24px}
 .bd ul.dots li::before{content:"";position:absolute;left:10px;top:.68em;width:4px;height:4px;border-radius:50%;background:#203f5a}
@@ -126,6 +126,31 @@ p{margin:0}
 }
 </style>
 <script>document.documentElement.classList.add("js")</script>
+
+<style>
+/* ===== Mobile type scale (phones, up to 760px wide), the same on every page:
+   main headings 20px · subheadings 18px · body text 14px · small labels 12px ===== */
+@media (max-width:760px){
+  /* main heading: the case study title */
+  .banner h1{font-size:20px!important;line-height:1.25!important}
+  /* subheadings: section headings, card titles, lead lines, the closing line */
+  .sec h2,.sec .hd h2,.end h2{font-size:18px!important;line-height:1.35!important}
+  /* smaller headings that sit under a subheading (h3): 16px */
+  .pt,.ch h3,.sol h3,.sec .bd .lead{font-size:16px!important;line-height:1.4!important}
+  /* body text */
+  .banner .sub,.back,.meta dd,.meta dd span,.sec .bd > p,.txt p,.bd p,.bd li,.bd li strong,.bd .k,.who figcaption,.ch p,.sol p,
+  .hmw li,.note .bub,.note .ln,.end .more,.live,.bd.big p{font-size:14px!important}
+  .sec .bd > p,.txt p,.bd p,.bd li,.ch p,.sol p,.note .bub{line-height:1.55!important}
+  /* small labels */
+  .meta dt,.sec .hd small,.play .lbl{font-size:12px!important}
+  /* heading to subcopy: 8px everywhere */
+  .banner .sub{margin-top:8px!important}
+  .sec{row-gap:8px!important}
+  .pt{margin-bottom:8px!important}
+  .ch h3 + p,.sol h3 + p{margin-top:8px!important}
+  .bd > .lead{margin-bottom:-8px!important}
+}
+</style>
 </head>
 <body>
 
@@ -171,9 +196,9 @@ p{margin:0}
       </div></section>
 
       <section class="sec"><h2>Making, not choosing</h2><div class="bd steps">
-        <div><p class="lead">The usual way:</p><p>Show a list of flowers and let people pick.</p></div>
-        <div><p class="lead">The problem:</p><p>That feels like shopping.</p></div>
-        <div><p class="lead">What I did:</p><p>Each flower you tap goes into a hand, and the bouquet grows. Now you're making something. That's also why I chose crochet: every flower looks like someone made it.</p></div>
+        <div><h3 class="lead">The usual way:</h3><p>Show a list of flowers and let people pick.</p></div>
+        <div><h3 class="lead">The problem:</h3><p>That feels like shopping.</p></div>
+        <div><h3 class="lead">What I did:</h3><p>Each flower you tap goes into a hand, and the bouquet grows. Now you're making something. That's also why I chose crochet: every flower looks like someone made it.</p></div>
       </div></section>
 
       <section class="sec"><h2>Two people, two needs</h2><div class="bd">
@@ -197,7 +222,7 @@ p{margin:0}
       </div></section>
 
       <section class="sec"><h2>Keeping it to one link</h2><div class="bd">
-        <p class="lead">What is the least the sender has to do?</p>
+        <h3 class="lead">What is the least the sender has to do?</h3>
         <p>Just copy a link. Bloomsie saves the bouquet and gives it a random ID, and that ID becomes the link.</p>
       </div></section>
 
