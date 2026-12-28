@@ -172,6 +172,31 @@ p{margin:0}
 }
 </style>
 <script>document.documentElement.classList.add("js")</script>
+
+<style>
+/* ===== Mobile type scale (phones, up to 760px wide), the same on every page:
+   main headings 20px · subheadings 18px · body text 14px · small labels 12px ===== */
+@media (max-width:760px){
+  /* main heading: the case study title */
+  .banner h1{font-size:20px!important;line-height:1.25!important}
+  /* subheadings: section headings, card titles, lead lines, the closing line */
+  .sec h2,.sec .hd h2,.end h2{font-size:18px!important;line-height:1.35!important}
+  /* smaller headings that sit under a subheading (h3): 16px */
+  .pt,.ch h3,.sol h3,.sec .bd .lead{font-size:16px!important;line-height:1.4!important}
+  /* body text */
+  .banner .sub,.back,.meta dd,.meta dd span,.sec .bd > p,.txt p,.bd p,.bd li,.bd li strong,.bd .k,.who figcaption,.ch p,.sol p,
+  .hmw li,.note .bub,.note .ln,.end .more,.live,.bd.big p{font-size:14px!important}
+  .sec .bd > p,.txt p,.bd p,.bd li,.ch p,.sol p,.note .bub{line-height:1.55!important}
+  /* small labels */
+  .meta dt,.sec .hd small,.play .lbl{font-size:12px!important}
+  /* heading to subcopy: 8px everywhere */
+  .banner .sub{margin-top:8px!important}
+  .sec{row-gap:8px!important}
+  .pt{margin-bottom:8px!important}
+  .ch h3 + p,.sol h3 + p{margin-top:8px!important}
+  .bd > .lead{margin-bottom:-8px!important}
+}
+</style>
 </head>
 <body>
 
@@ -264,9 +289,9 @@ p{margin:0}
               <ul>
                 <li>HMW make the assessment experience feel less overwhelming for parents and children?</li>
                 <li>HMW help different users make sense of the same information in their own way?</li>
-                <li>HMW make the assessment experience feel less overwhelming for parents and children?</li>
-                <li>HMW make the assessment experience feel less overwhelming for parents and children?</li>
-                <li>HMW make the assessment experience feel less overwhelming for parents and children?</li>
+                <li>HMW make everyday clinical tasks feel less time-consuming for doctors?</li>
+                <li>HMW make it easier for parents to stay involved in their child's progress between visits?</li>
+                <li>HMW create a more consistent care experience across clinical visits and everyday life?</li>
               </ul>
             </div>
           </div>
